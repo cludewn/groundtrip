@@ -17,7 +17,7 @@ export default function TermsPage() {
     <article className="rounded-md border border-[#D8D8D0] bg-white p-4 text-sm leading-relaxed text-[#1F1F1F]">
       <h1 className="text-xl font-semibold">利用規約・プライバシー・Google Mapsについて</h1>
       <p className="mt-2 text-[#5E5E5E]">
-        この文章は、この版のアプリが実際に行うことを説明するものです。機能が増えたときは、あわせて更新します。
+        このページでは、アプリの利用上の注意と、機能を利用する際の情報の取り扱いを説明します。機能が増えたときは、あわせて更新します。
       </p>
 
       <section aria-labelledby="about" className="mt-6">
@@ -35,12 +35,12 @@ export default function TermsPage() {
           2. Google Maps Platformの利用
         </h2>
         <p className="mt-2">
-          照合の機能を有効にした環境では、このアプリは、旅程の地点や移動時間を外部の情報と照合し、Google
+          旅程の照合、部分修正の候補作成、保存済み候補を適用する前の確認では、該当する機能が有効で地図情報が必要な場合に、Google
           Maps Platform（Places API、Routes API）の機能とコンテンツを利用します。
         </p>
         <p className="mt-2">
           Google
-          Mapsの機能を利用するため、その利用には、次の文書が適用されます。いずれも、その時点の最新版が対象です。
+          Mapsの機能を利用する場合は、次の文書が適用されます。いずれも、その時点の最新版が対象です。
         </p>
         <div className="mt-2">
           <LegalLinks includeSiteTerms={false} />
@@ -57,10 +57,15 @@ export default function TermsPage() {
         </h2>
         <ul className="mt-2 list-disc space-y-1.5 pl-5">
           <li>
-            この版のアプリは、旅行先・日付・希望条件・固定予定・感想などの入力を、旅程や学びの候補の生成のために、AI（Google
-            CloudのVertex
-            AI上のGemini）へ送ります。また、照合の機能を有効にした環境では、旅程の地点名などを検索語として、Google
-            Maps Platformへ送ります。
+            AIを使う機能が有効な環境でその機能を利用すると、旅行先・日付・希望条件・固定予定・感想などの入力を、旅程や学びの候補を生成するために、AI（Google
+            CloudのVertex AI上のGemini）へ送ります。
+          </li>
+          <li>
+            「Google Maps
+            Platformの利用」に記載した操作で地図情報を確認する際は、施設情報・営業時間・移動時間を確認するために、Google
+            Maps
+            Platformへ情報を送ります。施設の検索には旅程や候補の地点名・地域名などを検索語として送り、経路の計算には出発地・到着地の識別子（Place
+            ID）と移動手段を送ります。
           </li>
           <li>この版のアプリは、位置情報を取得しません。常時の位置追跡もしません。</li>
           <li>

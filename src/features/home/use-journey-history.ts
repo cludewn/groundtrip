@@ -11,7 +11,7 @@ type HistoryState = { groundTripJourney?: Entry } | null
 type NavigationKind = 'push' | 'browser' | 'return'
 export type PositionJourneyScreen = (
   top?: number,
-  revealHeading?: HTMLHeadingElement | null,
+  revealTarget?: HTMLElement | null,
 ) => void | (() => void)
 
 const sameView = (left: View | undefined, right: View) =>
@@ -141,13 +141,13 @@ export function useJourneyHistory() {
   )
 
   const positionScreen = useCallback<PositionJourneyScreen>(
-    (top = scrollTop, revealHeading) => {
+    (top = scrollTop, revealTarget) => {
       const position = () => {
         if (window.scrollY !== top) window.scrollTo({ top, behavior: 'instant' })
-        if (!revealHeading) return
-        const bounds = revealHeading.getBoundingClientRect()
+        if (!revealTarget) return
+        const bounds = revealTarget.getBoundingClientRect()
         if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
-          revealHeading.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' })
+          revealTarget.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' })
         }
       }
       if (kind === 'push') {
