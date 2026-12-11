@@ -8,7 +8,7 @@ AIによる旅程の提案に加え、施設・営業時間・移動時間の照
 
 **[GroundTripを開く](https://groundtrip--groundtrip.asia-east1.hosted.app/)**
 
-※ 実際のAI・地図APIを利用する機能にはアクセス制限があります。公開環境で利用できる機能は、認証・利用権限・環境設定によって異なります。
+※ GroundTripは [DevFest GDGoC Japan Hackathon 2026](https://df-hack26.gdgs.jp/) の成果物として公開しています。AIによる旅行プランの提案や、地図サービスを使った営業時間・移動時間の確認などは、一般公開していません。現時点で正式リリースの予定はありません。
 
 ---
 
@@ -184,7 +184,7 @@ PlaywrightによるブラウザテストとFirebase Emulatorによる統合テ�
 
 ## チーム・ライセンス
 
-GroundTripは、**DevFest GDGoC Japan Hackathon 2026** にて、チーム「kishi2+1」が開発しました。
+GroundTripの開発チームは「kishi2+1」です。
 
 ソースコードは[MIT License](LICENSE)で公開しています。
 

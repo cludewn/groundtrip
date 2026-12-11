@@ -271,7 +271,28 @@ test('キーボードで遷移先の見出しへ移り、1023／1024pxで同じ�
   else await bookmarks.click()
   await expect(page.getByRole('heading', { name: 'しおり' })).not.toBeFocused()
   await header.getByRole('link', { name: 'GroundTrip ホーム' }).press('Enter')
-  await expect(page.getByRole('heading', { name: '今日は、どこへ行こう。' })).toBeFocused()
+  await expect(page.getByText('公開状況のお知らせ', { exact: true })).toBeFocused()
+})
+
+test('短い画面でしおりからキーボードでホームに戻ると公開案内から読める', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 400 })
+  await page.goto('/')
+
+  const nav = page.getByRole('navigation', { name: 'メインナビゲーション' })
+  await nav.getByRole('button', { name: 'しおり', exact: true }).press('Enter')
+  await expect(page.getByRole('heading', { name: 'しおり' })).toBeFocused()
+
+  await nav.getByRole('button', { name: 'ホーム', exact: true }).press('Enter')
+  const notice = page.getByRole('region', { name: '公開状況のお知らせ' })
+  const label = notice.getByText('公開状況のお知らせ', { exact: true })
+  await expect(label).toBeFocused()
+  await expect(label).toBeInViewport({ ratio: 1 })
+  await expect(notice.getByText(/ハッカソンの成果物として公開/)).toBeInViewport({ ratio: 1 })
+
+  await page.keyboard.press('Tab')
+  const link = notice.getByRole('link', { name: /^DevFest GDGoC Japan Hackathon 2026/ })
+  await expect(link).toBeFocused()
+  await expect(link).toBeInViewport({ ratio: 1 })
 })
 
 test('詳細条件で希望を編集しても写真の行き先を解除して手入力に戻せる', async ({ page }) => {
@@ -355,8 +376,9 @@ test('短い画面で詳細条件の先頭を表示し、Back／Forwardとホー
 
   await proceed.click()
   await returnHome.press('Enter')
-  await expect(heading).toBeFocused()
-  await expect(heading).toBeInViewport({ ratio: 1 })
+  const noticeLabel = page.getByText('公開状況のお知らせ', { exact: true })
+  await expect(noticeLabel).toBeFocused()
+  await expect(noticeLabel).toBeInViewport({ ratio: 1 })
 })
 
 test.describe('PCナビのコントラスト', () => {

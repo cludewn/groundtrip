@@ -20,6 +20,7 @@ import type {
 } from '@/features/learning-reuse/learning-reuse-picker'
 import type { ApplyRevision, GenerateRevisions } from '@/features/revision-review/api-client'
 import { MainNavigation, type MainPage } from '@/features/screen-chrome/main-navigation'
+import { ProjectStatusNotice } from '@/features/screen-chrome/project-status-notice'
 import { SHOW_HOME_EVENT } from '@/features/screen-chrome/screen-header'
 import { requestTripGeneration } from '@/features/trip-planner/api-client'
 import type { TripDraftChanges, TripDraftEdits } from '@/features/trip-planner/form-model'
@@ -189,6 +190,7 @@ export function HomePlanner({
   const lastPage = useRef({ page: activePage, entryId })
   const focusRequested = useRef(false)
   const discoveryHeading = useRef<HTMLHeadingElement>(null)
+  const projectStatusHeading = useRef<HTMLParagraphElement>(null)
   const previous =
     entry?.previous?.journeyKey === journey?.key ? entry?.previous?.screen : undefined
   const inputHeading = useRef<HTMLHeadingElement>(null)
@@ -278,15 +280,32 @@ export function HomePlanner({
     const focused = document.activeElement
     const leftJourneyWithoutFocus =
       previousPage.page === 'journey' && (focused === document.body || focused?.closest('[hidden]'))
-    const heading = discoveryHeading.current
+    const homeNotice = requested && activePage === 'home' ? projectStatusHeading.current : null
+    const focusTarget = homeNotice ?? discoveryHeading.current
     if (requested || fromBrowserHistory || leftJourneyWithoutFocus) {
-      heading?.focus({ preventScroll: true })
+      focusTarget?.focus({ preventScroll: true })
     }
-    return positionScreen(top, requested ? heading : null)
+    return positionScreen(homeNotice ? 0 : top, requested ? focusTarget : null)
   }, [activePage, entryId, historyHomeMode, kind, positionScreen])
 
   return (
     <>
+      {showDiscoveryHome && activePage === 'home' && (
+        <section
+          aria-labelledby="project-status-heading"
+          className="mx-auto mb-4 max-w-xl rounded-xl border border-gt-rule border-s-4 border-s-gt-action bg-gt-line-tint px-4 py-3"
+        >
+          <p
+            id="project-status-heading"
+            ref={projectStatusHeading}
+            tabIndex={-1}
+            className="mb-1 text-sm font-bold"
+          >
+            公開状況のお知らせ
+          </p>
+          <ProjectStatusNotice className="text-sm leading-relaxed" />
+        </section>
+      )}
       {statusContent && (
         <div className="mx-auto mb-4 w-full max-w-xl" data-session-status>
           {statusContent}
